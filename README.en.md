@@ -53,7 +53,7 @@ Quit with ⌘Q.
 | Permission | Used for | When asked |
 | --- | --- | --- |
 | Screen Recording | Reading Codex's audio level (no video is saved) | First launch |
-| Accessibility | Sending ⌘N / ⌃⇧V to Codex | First press of "Talk to CODEX" |
+| Accessibility | Sending ⌘N / ⌃⇧V to Codex | First press of "フレデリックに頼む" (Ask Frederick — starts Codex voice mode) |
 | Microphone & Speech Recognition | Voice wake | First time you enable voice wake |
 
 When screen recording is not permitted, the center shows `SOURCE ▸ NO ACCESS` with a button that opens the settings pane.
@@ -85,7 +85,7 @@ System audio and the mic are merged by taking the larger value per band.
 | Top left | Clock and date |
 | Top | Hostname / IP / cores / uptime, refresh button, window-mode toggle |
 | Left | CPU / memory / storage / power / network traffic, Claude usage (estimate) |
-| Center | The ORRERY rings, CPU/MEM segment gauges, voice session button |
+| Center | The FREDERICK title and rings, CPU/MEM segment gauges, voice session button |
 | Right | Weather (current + 4-day forecast), stocks & FX |
 | Bottom | A stream of sand that flows with Codex's audio |
 
@@ -97,7 +97,7 @@ A ScreenCaptureKit filter analyzes audio only from Codex (`com.openai.codex`, di
 
 ## Talking to Codex by voice
 
-Pressing "Talk to CODEX" under the center:
+Pressing "フレデリックに頼む" (Ask Frederick) under the center (the reply comes from Codex voice mode):
 
 1. Brings the Codex app (`com.openai.codex`) to the front
 2. Creates a new chat with **⌘N** (`newTask`)
@@ -152,7 +152,7 @@ Open Settings with ⌘, (or the gear button at the top right). Settings persist 
 | Tab | Contents |
 | --- | --- |
 | General | Weather location, stock/FX tickers, voice wake phrases |
-| Theme | 5 palettes (ARC / EMBER / MATRIX / CRIMSON / MONO) + a custom color. Pick one color and the rest is derived |
+| Theme | 6 palettes (FREDERICK / ARC / EMBER / MATRIX / CRIMSON / MONO) + a custom color. FREDERICK is the default on fresh installs. Pick one color and the rest is derived |
 | Panels | Toggle each panel and the bottom sand stream. Hiding a whole column widens the center |
 | Performance | Particle count, frame rates |
 

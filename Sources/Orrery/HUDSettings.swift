@@ -67,7 +67,8 @@ final class HUDSettings: ObservableObject {
         longitude = store.object(forKey: "longitude") as? Double ?? 139.7671
         tickersText = store.string(forKey: "tickers") ?? ""
         wakePhrasesText = store.string(forKey: "wakePhrases") ?? ""
-        theme = HUDTheme(rawValue: store.string(forKey: "theme") ?? "") ?? .arc
+        // 保存済みのテーマが無い（新規インストール）ときはFREDERICKを既定にする
+        theme = HUDTheme(rawValue: store.string(forKey: "theme") ?? "") ?? .frederick
         customAccentHex = store.string(forKey: "customAccent") ?? "#5CDBFF"
         showSystem = store.object(forKey: "showSystem") as? Bool ?? true
         showNetwork = store.object(forKey: "showNetwork") as? Bool ?? true
@@ -91,7 +92,7 @@ final class HUDSettings: ObservableObject {
         longitude = 139.7671
         tickersText = ""
         wakePhrasesText = ""
-        theme = .arc
+        theme = .frederick
         customAccentHex = "#5CDBFF"
         showSystem = true
         showNetwork = true
