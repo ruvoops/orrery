@@ -21,9 +21,18 @@ struct CenterStage: View {
 }
 
 private struct CodexReadout: View {
+    @EnvironmentObject private var windowState: HUDWindowState
     let isLive: Bool
     let source: String
     let isTargeted: Bool
+
+    /// 秘書としての状態を短い日本語で示す。音声セッションと音の有無に連動する
+    private var statusJP: String {
+        if windowState.starting { return "準備しています…" }
+        if isLive { return "応答中です" }
+        if windowState.sessionActive { return "お話を伺っています" }
+        return "待機中 ・ お手伝いできます"
+    }
 
     private static let tracking: CGFloat = 14
 
@@ -42,12 +51,12 @@ private struct CodexReadout: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Text("ORRERY")
+            Text("FREDERICK")
                 .font(.system(size: 64, weight: .black, design: .default))
                 .tracking(Self.tracking)
                 // trackingは最後の文字の後ろにも隙間を作るので、その半分だけ右に寄せて中心を合わせる
                 .padding(.leading, Self.tracking)
-                .foregroundStyle(.white)
+                .foregroundStyle(HUD.palette.ink)
                 .shadow(color: HUD.cyan.opacity(isLive ? 0.9 : 0.45), radius: 18)
 
             HStack(spacing: 7) {
@@ -65,6 +74,11 @@ private struct CodexReadout: View {
             .background(Capsule().fill(HUD.cyan.opacity(isLive ? 0.14 : 0.04)))
             .overlay(Capsule().stroke(HUD.cyan.opacity(isLive ? 0.5 : 0.15), lineWidth: 1))
             .animation(.spring(response: 0.3, dampingFraction: 0.75), value: isLive)
+
+            Text(statusJP)
+                .font(.system(size: 13, weight: .medium))
+                .tracking(1.5)
+                .foregroundStyle(HUD.palette.ink.opacity(0.78))
 
             Text("SOURCE ▸ \(source)")
                 .font(HUD.mono(9, .semibold))
@@ -116,6 +130,14 @@ private struct CodexButton: View {
             .onHover { hovering = $0 }
             .animation(.spring(response: 0.25, dampingFraction: 0.7), value: hovering)
 
+            // 実際に応答するのはCodexの音声モードであることを明示しておく
+            if !windowState.sessionActive {
+                Text("Codex 音声モードで応答します")
+                    .font(HUD.mono(9))
+                    .tracking(1)
+                    .foregroundStyle(HUD.palette.ink.opacity(0.45))
+            }
+
             if let notice = windowState.notice {
                 VStack(spacing: 6) {
                     Text(notice)
@@ -149,7 +171,7 @@ private struct CodexButton: View {
 
     private var title: String {
         if windowState.sessionActive { return "セッション終了" }
-        return windowState.starting ? "起動中…" : "CODEX と話す"
+        return windowState.starting ? "起動中…" : "フレデリックに頼む"
     }
 
     private var icon: String {

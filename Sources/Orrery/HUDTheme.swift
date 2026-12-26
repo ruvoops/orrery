@@ -14,12 +14,15 @@ struct HUDPalette: Equatable {
     var grainHueBase: Double
     var grainHueSpan: Double
     var grainSaturation: Double
+    /// 中央タイトルなどの文字色。既定は白、FREDERICKではアイボリー
+    var ink: Color = .white
 
     var background: Color { Color(red: bgR, green: bgG, blue: bgB) }
     var backgroundNS: NSColor { NSColor(calibratedRed: bgR, green: bgG, blue: bgB, alpha: 1) }
 }
 
 enum HUDTheme: String, CaseIterable, Identifiable {
+    case frederick
     case arc
     case ember
     case matrix
@@ -31,6 +34,7 @@ enum HUDTheme: String, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
+        case .frederick: return "FREDERICK（ネイビー×アイボリー×ゴールド）"
         case .arc: return "ARC（シアン）"
         case .ember: return "EMBER（オレンジ）"
         case .matrix: return "MATRIX（グリーン）"
@@ -42,6 +46,14 @@ enum HUDTheme: String, CaseIterable, Identifiable {
 
     func palette(customAccent: Color) -> HUDPalette {
         switch self {
+        case .frederick:
+            // 秘書らしく抑えた配色：深いネイビーの地に、落ち着いたゴールドとアイボリー
+            return HUDPalette(accent: Color(red: 0.84, green: 0.71, blue: 0.45),
+                              secondary: Color(red: 0.93, green: 0.90, blue: 0.82),
+                              tertiary: Color(red: 0.56, green: 0.67, blue: 0.86),
+                              bgR: 0.020, bgG: 0.035, bgB: 0.075,
+                              grainHueBase: 0.10, grainHueSpan: 0.05, grainSaturation: 0.42,
+                              ink: Color(red: 0.96, green: 0.94, blue: 0.88))
         case .arc:
             return HUDPalette(accent: Color(red: 0.36, green: 0.86, blue: 1.0),
                               secondary: Color(red: 0.62, green: 0.52, blue: 1.0),
